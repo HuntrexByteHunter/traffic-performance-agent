@@ -1,0 +1,152 @@
+%PDF-1.4
+%‚„œ”
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [5 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R >> >> /Contents 6 0 R >>
+endobj
+6 0 obj
+<< /Length 3160 >>
+stream
+BT
+/F2 16 Tf
+1 0 0 1 54 784 Tm
+(Traffic Performance Agent - Daily Report \(2026-05-07\)) Tj
+/F2 13 Tf
+1 0 0 1 54 748 Tm
+(Executive Summary) Tj
+/F1 10 Tf
+1 0 0 1 54 728 Tm
+(- Rules evaluated: 3) Tj
+/F1 10 Tf
+1 0 0 1 54 714 Tm
+(- Total cost: $1,198.84) Tj
+/F1 10 Tf
+1 0 0 1 54 700 Tm
+(- Total revenue: $6,473.07) Tj
+/F1 10 Tf
+1 0 0 1 54 686 Tm
+(- Total profit: $5,274.23) Tj
+/F1 10 Tf
+1 0 0 1 54 672 Tm
+(- Blended ROI: 5.40) Tj
+/F1 10 Tf
+1 0 0 1 54 658 Tm
+(- SCALE: 0 | KEEP: 0 | WATCH: 1 | REDUCE: 1 | PAUSE: 1) Tj
+/F2 13 Tf
+1 0 0 1 54 632 Tm
+(Top Profitable Rules) Tj
+/F1 10 Tf
+1 0 0 1 54 612 Tm
+(- BR / Mobile / CPL \(rule_br_mobile_cpl\): profit $2,547.81, ROI 23.01, WATCH) Tj
+/F1 10 Tf
+1 0 0 1 54 598 Tm
+(- UK / iOS / RevShare \(rule_uk_ios_revshare\): profit $1,688.85, ROI 8.81, PAUSE) Tj
+/F1 10 Tf
+1 0 0 1 54 584 Tm
+(- DE / Android / CPA \(rule_de_android_cpa\): profit $1,037.57, ROI 2.20, REDUCE) Tj
+/F2 13 Tf
+1 0 0 1 54 558 Tm
+(Rules Losing Money) Tj
+/F1 10 Tf
+1 0 0 1 54 538 Tm
+(- None) Tj
+/F2 13 Tf
+1 0 0 1 54 512 Tm
+(Recommended Actions) Tj
+/F2 11 Tf
+1 0 0 1 54 490 Tm
+(PAUSE - UK / iOS / RevShare \(rule_uk_ios_revshare\)) Tj
+/F1 10 Tf
+1 0 0 1 54 473 Tm
+(- ROI: 8.81 | profit: $1,688.85 | CVR: +8.7%) Tj
+/F1 10 Tf
+1 0 0 1 54 459 Tm
+(- CVR vs 7d: +21.5% | CVR vs 30d: +21.5%) Tj
+/F1 10 Tf
+1 0 0 1 54 445 Tm
+(- Quality: approval +76.0%, refund +9.9%, chargeback +3.6%) Tj
+/F1 10 Tf
+1 0 0 1 54 431 Tm
+(- Anomalies: spend changed -46.6% vs 7d) Tj
+/F1 10 Tf
+1 0 0 1 54 417 Tm
+(- Recommended action: Pause or cap tightly until loss/quality issue is investigated.) Tj
+/F1 10 Tf
+1 0 0 1 54 403 Tm
+(- Data confidence: 6 prior 7d rows, 6 prior 30d rows) Tj
+/F2 11 Tf
+1 0 0 1 54 379 Tm
+(REDUCE - DE / Android / CPA \(rule_de_android_cpa\)) Tj
+/F1 10 Tf
+1 0 0 1 54 362 Tm
+(- ROI: 2.20 | profit: $1,037.57 | CVR: +7.1%) Tj
+/F1 10 Tf
+1 0 0 1 54 348 Tm
+(- CVR vs 7d: -20.7% | CVR vs 30d: -20.7%) Tj
+/F1 10 Tf
+1 0 0 1 54 334 Tm
+(- Quality: approval +82.4%, refund +0.6%, chargeback +0.0%) Tj
+/F1 10 Tf
+1 0 0 1 54 320 Tm
+(- Anomalies: spend z-score +2.2; ROI changed -61.2% vs 7d; refund rate changed -90.5% vs 7d;) Tj
+/F1 10 Tf
+1 0 0 1 54 306 Tm
+(  chargeback rate changed -100.0% vs 7d) Tj
+/F1 10 Tf
+1 0 0 1 54 292 Tm
+(- Recommended action: Reduce cap/budget and monitor conversion quality.) Tj
+/F1 10 Tf
+1 0 0 1 54 278 Tm
+(- Data confidence: 6 prior 7d rows, 6 prior 30d rows) Tj
+/F2 11 Tf
+1 0 0 1 54 254 Tm
+(WATCH - BR / Mobile / CPL \(rule_br_mobile_cpl\)) Tj
+/F1 10 Tf
+1 0 0 1 54 237 Tm
+(- ROI: 23.01 | profit: $2,547.81 | CVR: +53.6%) Tj
+/F1 10 Tf
+1 0 0 1 54 223 Tm
+(- CVR vs 7d: +1236.8% | CVR vs 30d: +1236.8%) Tj
+/F1 10 Tf
+1 0 0 1 54 209 Tm
+(- Quality: approval +99.6%, refund +1.9%, chargeback +0.7%) Tj
+/F1 10 Tf
+1 0 0 1 54 195 Tm
+(- Anomalies: spend changed -81.3% vs 7d; conversions z-score +2.4; CVR z-score +19.4; ROI) Tj
+/F1 10 Tf
+1 0 0 1 54 181 Tm
+(  z-score +3.7; refund rate changed -89.0% vs 7d; chargeback rate changed -82.3% vs 7d) Tj
+/F1 10 Tf
+1 0 0 1 54 167 Tm
+(- Recommended action: Keep live, but review anomaly and wait for more confirmation.) Tj
+/F1 10 Tf
+1 0 0 1 54 153 Tm
+(- Data confidence: 6 prior 7d rows, 6 prior 30d rows) Tj
+ET
+endstream
+endobj
+xref
+0 7
+0000000000 65535 f 
+0000000015 00000 n 
+0000000064 00000 n 
+0000000121 00000 n 
+0000000191 00000 n 
+0000000266 00000 n 
+0000000402 00000 n 
+trailer
+<< /Size 7 /Root 1 0 R >>
+startxref
+3614
+%%EOF
