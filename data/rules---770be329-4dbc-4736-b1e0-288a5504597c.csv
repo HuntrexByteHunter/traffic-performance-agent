@@ -1,0 +1,4 @@
+rule_id,partner_id,geo,device,payout_model,payout_amount,daily_cap,status
+rule_de_android_cpa,partner_gamma,DE,Android,CPA,12,1000,active
+rule_uk_ios_revshare,partner_gamma,UK,iOS,RevShare,35,1000,watch
+rule_br_mobile_cpl,partner_beta,BR,Mobile,CPL,3,5000,watch
