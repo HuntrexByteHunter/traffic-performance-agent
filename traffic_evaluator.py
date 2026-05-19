@@ -447,6 +447,23 @@ def format_percent(value: float | None) -> str:
     return "n/a" if value is None else f"{value * 100:+.1f}%"
 
 
+def format_rate(value: float | None) -> str:
+    return "n/a" if value is None else f"{value * 100:.1f}%"
+
+
+def markdown_table(headers: list[str], rows: list[list[str]]) -> list[str]:
+    table = [
+        "| " + " | ".join(headers) + " |",
+        "| " + " | ".join("---" for _ in headers) + " |",
+    ]
+    table.extend("| " + " | ".join(row) + " |" for row in rows)
+    return table
+
+
+def rule_label(row: DailyRow) -> str:
+    return f"{row.rule_name} ({row.rule_id})"
+
+
 def evaluate(rows: list[DailyRow], report_day: date) -> str:
     by_rule: dict[str, list[DailyRow]] = defaultdict(list)
     for row in rows:
@@ -494,53 +511,149 @@ def evaluate(rows: list[DailyRow], report_day: date) -> str:
     total_revenue = sum(item["row"].revenue for item in evaluations)
     total_profit = total_revenue - total_cost
     total_roi = safe_divide(total_revenue, total_cost)
+    best_rule = max(evaluations, key=lambda item: (item["row"].profit, item["row"].roi or 0, item["row"].conversions))
+    best_row = best_rule["row"]
 
     lines = [
         f"# Traffic Performance Agent - Daily Report ({report_day.isoformat()})",
         "",
-        "## Executive Summary",
-        f"- Rules evaluated: {len(evaluations)}",
-        f"- Total cost: {format_money(total_cost)}",
-        f"- Total revenue: {format_money(total_revenue)}",
-        f"- Total profit: {format_money(total_profit)}",
-        f"- Blended ROI: {format_ratio(total_roi)}",
-        f"- SCALE: {counts['SCALE']} | KEEP: {counts['KEEP']} | WATCH: {counts['WATCH']} | REDUCE: {counts['REDUCE']} | PAUSE: {counts['PAUSE']}",
+        "## Best Performing Rule KPI",
         "",
-        "## Top Profitable Rules",
+        "### Rule Snapshot",
+        *markdown_table(
+            ["Rule", "Classification", "Profit", "ROI", "Revenue", "Cost", "Clicks", "Conversions", "CVR"],
+            [
+                [
+                    rule_label(best_row),
+                    best_rule["classification"],
+                    format_money(best_row.profit),
+                    format_ratio(best_row.roi),
+                    format_money(best_row.revenue),
+                    format_money(best_row.cost),
+                    f"{best_row.clicks:,.0f}",
+                    f"{best_row.conversions:,.0f}",
+                    format_rate(best_row.cvr),
+                ]
+            ],
+        ),
+        "",
+        "### Baselines and Quality",
+        *markdown_table(
+            ["CVR vs 7-day", "CVR vs 30-day", "Approval Rate", "Refund Rate", "Chargeback Rate", "Anomalies", "Recommended Action"],
+            [
+                [
+                    format_percent(best_rule["cvr_vs_7d"]),
+                    format_percent(best_rule["cvr_vs_30d"]),
+                    format_rate(best_row.approval_rate),
+                    format_rate(best_row.refund_rate),
+                    format_rate(best_row.chargeback_rate),
+                    "; ".join(best_rule["anomalies"]) if best_rule["anomalies"] else "none",
+                    best_rule["action"],
+                ]
+            ],
+        ),
+        "",
+        "## Executive Summary",
+        "",
+        "### Portfolio KPI",
+        *markdown_table(
+            ["Rules Evaluated", "Total Cost", "Total Revenue", "Total Profit", "Blended ROI"],
+            [[str(len(evaluations)), format_money(total_cost), format_money(total_revenue), format_money(total_profit), format_ratio(total_roi)]],
+        ),
+        "",
+        "### Classification Counts",
+        *markdown_table(
+            ["SCALE", "KEEP", "WATCH", "REDUCE", "PAUSE"],
+            [[str(counts["SCALE"]), str(counts["KEEP"]), str(counts["WATCH"]), str(counts["REDUCE"]), str(counts["PAUSE"])]],
+        ),
+        "",
+        "## Rule Performance",
+        "",
+        "### Top Profitable Rules",
     ]
 
     profitable = sorted(evaluations, key=lambda item: item["row"].profit, reverse=True)[:5]
-    for item in profitable:
-        row = item["row"]
-        lines.append(
-            f"- {row.rule_name} ({row.rule_id}): profit {format_money(row.profit)}, ROI {format_ratio(row.roi)}, {item['classification']}"
+    lines.extend(
+        markdown_table(
+            ["Rule", "Classification", "Profit", "ROI", "Revenue", "Cost", "CVR"],
+            [
+                [
+                    rule_label(item["row"]),
+                    item["classification"],
+                    format_money(item["row"].profit),
+                    format_ratio(item["row"].roi),
+                    format_money(item["row"].revenue),
+                    format_money(item["row"].cost),
+                    format_rate(item["row"].cvr),
+                ]
+                for item in profitable
+            ],
         )
+    )
 
-    lines.extend(["", "## Rules Losing Money"])
+    lines.extend(["", "### Rules Losing Money"])
     losing = [item for item in evaluations if item["row"].profit < 0]
     if losing:
-        for item in sorted(losing, key=lambda item: item["row"].profit)[:10]:
-            row = item["row"]
-            lines.append(
-                f"- {row.rule_name} ({row.rule_id}): profit {format_money(row.profit)}, ROI {format_ratio(row.roi)}, action: {item['action']}"
+        lines.extend(
+            markdown_table(
+                ["Rule", "Classification", "Profit", "ROI", "Action"],
+                [
+                    [
+                        rule_label(item["row"]),
+                        item["classification"],
+                        format_money(item["row"].profit),
+                        format_ratio(item["row"].roi),
+                        item["action"],
+                    ]
+                    for item in sorted(losing, key=lambda item: item["row"].profit)[:10]
+                ],
             )
+        )
     else:
-        lines.append("- None")
+        lines.extend(markdown_table(["Status"], [["None"]]))
 
     lines.extend(["", "## Recommended Actions"])
-    for item in evaluations:
-        row = item["row"]
-        anomalies = "; ".join(item["anomalies"]) if item["anomalies"] else "none"
+    for classification in ("SCALE", "KEEP", "WATCH", "REDUCE", "PAUSE"):
+        group = [item for item in evaluations if item["classification"] == classification]
+        if not group:
+            continue
         lines.extend(
             [
-                f"### {item['classification']} - {row.rule_name} ({row.rule_id})",
-                f"- ROI: {format_ratio(row.roi)} | profit: {format_money(row.profit)} | CVR: {format_percent(row.cvr)}",
-                f"- CVR vs 7d: {format_percent(item['cvr_vs_7d'])} | CVR vs 30d: {format_percent(item['cvr_vs_30d'])}",
-                f"- Quality: approval {format_percent(row.approval_rate)}, refund {format_percent(row.refund_rate)}, chargeback {format_percent(row.chargeback_rate)}",
-                f"- Anomalies: {anomalies}",
-                f"- Recommended action: {item['action']}",
-                f"- Data confidence: {item['history_7d_count']} prior 7d rows, {item['history_30d_count']} prior 30d rows",
                 "",
+                f"### {classification}",
+                *markdown_table(
+                    [
+                        "Rule",
+                        "Profit",
+                        "ROI",
+                        "CVR",
+                        "CVR vs 7-day",
+                        "CVR vs 30-day",
+                        "Quality",
+                        "Anomalies",
+                        "Recommended Action",
+                        "Data Confidence",
+                    ],
+                    [
+                        [
+                            rule_label(item["row"]),
+                            format_money(item["row"].profit),
+                            format_ratio(item["row"].roi),
+                            format_rate(item["row"].cvr),
+                            format_percent(item["cvr_vs_7d"]),
+                            format_percent(item["cvr_vs_30d"]),
+                            (
+                                f"approval {format_rate(item['row'].approval_rate)}; "
+                                f"refund {format_rate(item['row'].refund_rate)}; "
+                                f"chargeback {format_rate(item['row'].chargeback_rate)}"
+                            ),
+                            "; ".join(item["anomalies"]) if item["anomalies"] else "none",
+                            item["action"],
+                            f"{item['history_7d_count']} prior 7-day rows; {item['history_30d_count']} prior 30-day rows",
+                        ]
+                        for item in group
+                    ],
+                ),
             ]
         )
 
