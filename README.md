@@ -10,6 +10,7 @@ Read-only daily evaluator for traffic rules. It calculates ROI, compares convers
 - Classifications: SCALE, KEEP, WATCH, REDUCE, PAUSE
 - Markdown and PDF report output
 - Telegram PDF delivery
+- Telegram command replies for rule-specific questions
 
 ## Input Files
 
@@ -62,6 +63,30 @@ Or use the wrapper:
 ./run_daily_traffic_report.sh
 ```
 
+## Ask Questions From Telegram
+
+Run the inbound Telegram responder:
+
+```bash
+./run_telegram_rule_bot.sh
+```
+
+Supported messages to the configured bot/chat:
+
+- `/summary`: portfolio KPI
+- `/best`: best performing rule
+- `/top`: top profitable rules
+- `/losing`: rules losing money
+- `/scale`, `/watch`, `/reduce`, `/pause`, `/keep`: rules by classification
+- `/rule RULE_ID`: details for one rule
+- `/help`: command list
+
+To poll every minute with system cron:
+
+```cron
+* * * * * /home/vboxuser/.openclaw/workspace/run_telegram_rule_bot.sh >> /home/vboxuser/.openclaw/workspace/reports/telegram_rule_bot.log 2>&1
+```
+
 ## Schedule Daily
 
 Example cron entry for 09:00 UTC:
@@ -75,4 +100,3 @@ Example cron entry for 09:00 UTC:
 - Keep `.env` out of git.
 - Do not commit Telegram bot tokens.
 - Review sample CSV files before publishing if they contain real partner or revenue data.
-
